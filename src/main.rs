@@ -281,28 +281,28 @@ fn to_html(report: &ScanReport, roots: &[PathBuf], timing: &Timing) -> String {
         "<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\">",
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
         "<title>duplicados-rust: reporte</title><style>",
-        ":root{--fg:#1d1d1f;--mut:#6e6e73;--bg:#fafafa;--card:#fff;--line:#e5e5ea;--acc:#0a66c2}",
-        "@media (prefers-color-scheme:dark){:root{--fg:#f5f5f7;--mut:#a1a1a6;--bg:#1c1c1e;--card:#2c2c2e;--line:#3a3a3c;--acc:#4da3ff}}",
-        "body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:var(--bg);color:var(--fg)}",
-        "main{max-width:960px;margin:0 auto;padding:24px 16px}",
-        "h1{font-size:1.5rem;margin:0 0 4px}.sub{color:var(--mut);font-size:.9rem;margin-bottom:20px}",
-        ".cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}",
-        ".card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}",
-        ".card b{display:block;font-size:1.35rem}.card span{color:var(--mut);font-size:.85rem}",
-        "input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);",
-        "background:var(--card);color:var(--fg);font-size:1rem;margin-bottom:14px}",
-        "details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:10px 14px}",
-        "summary{cursor:pointer;font-weight:600}summary small{color:var(--mut);font-weight:400;margin-left:6px}",
-        "ul{margin:8px 0 0;padding-left:18px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;word-break:break-all}",
-        "li{margin-bottom:4px}.size{color:var(--mut)}.note{color:var(--mut);font-size:.85rem;margin:14px 0}",
+        ":root{color-scheme:light dark;--fg:#e8edf3;--mut:#91a0b1;--bg:#0b1118;--panel:#111a24;--line:#263442;--accent:#77e0bd;--blue:#81aaff;--warn:#f4c978}",
+        "*{box-sizing:border-box}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:radial-gradient(ellipse at 12% -8%,#1b3a3b 0,transparent 34%),var(--bg);color:var(--fg)}",
+        "main{max-width:1160px;margin:0 auto;padding:44px 28px 72px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:42px}",
+        ".brand{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:750}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--mut);font-size:.75rem}",
+        "h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.055em;line-height:1.04;margin:0 0 12px}.sub{color:var(--mut);font-size:.92rem;line-height:1.7;margin-bottom:25px;overflow-wrap:anywhere}",
+        ".intro{max-width:780px;margin-bottom:32px}.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}",
+        ".cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.card{background:linear-gradient(145deg,#14202a,#101720);border:1px solid var(--line);border-radius:15px;padding:18px;min-height:112px}",
+        ".card b{display:block;font-size:clamp(1.25rem,2.3vw,1.8rem);letter-spacing:-.04em;margin:0 0 7px}.card span{color:var(--mut);font-size:.78rem}.card.time{border-color:#397763;background:linear-gradient(145deg,#14312d,#101b21)}.card.time b{color:var(--accent)}",
+        ".note{background:#17222b;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;color:#c2ccd6;font-size:.84rem;line-height:1.65;padding:13px 16px;margin:0 0 36px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 15px}.section-head h2{font-size:1.12rem;letter-spacing:-.02em;margin:0}.section-head span{font-size:.78rem;color:var(--mut)}",
+        ".toolbar{display:flex;gap:12px;align-items:center;margin-bottom:14px}.toolbar input{flex:1;min-width:0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#101821;color:var(--fg);font-size:.9rem;outline:none}.toolbar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #77e0bd24}",
+        "details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;padding:0;overflow:hidden}summary{cursor:pointer;font-weight:620;list-style:none;padding:16px 18px;display:flex;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}summary:before{content:'+';color:var(--accent);font:1.25rem ui-monospace,monospace}details[open]>summary:before{content:'−'}summary small{color:var(--mut);font-weight:400;margin-left:auto;font-size:.78rem}",
+        "ul{list-style:none;margin:0;padding:4px 18px 14px 48px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.79rem;word-break:break-all}li{padding:9px 0;border-top:1px solid #202c37;line-height:1.55}.size{color:var(--mut);white-space:nowrap}.empty{padding:28px;border:1px dashed var(--line);border-radius:12px;color:var(--mut)}.foot{color:var(--mut);font-size:.75rem;margin-top:30px}",
+        "@media(max-width:760px){main{padding:28px 17px 48px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.top{margin-bottom:32px}.section-head{align-items:start;flex-direction:column;gap:5px}}@media(max-width:420px){.cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:14px;min-height:96px}summary{padding:14px}.size{display:block}ul{padding-left:20px}}",
         "</style></head><body><main>"
     ));
-    h.push_str("<h1>duplicados-rust</h1>");
+    h.push_str("<header class=\"top\"><div class=\"brand\">duplicados-rust</div><span class=\"pill\">REPORTE DE ESCANEO</span></header>");
+    h.push_str("<section class=\"intro\"><p class=\"eyebrow\">Análisis local · Rust</p><h1>Resumen del escaneo</h1>");
     h.push_str(&format!(
-        "<div class=\"sub\">Carpetas: {}</div>",
-        roots_text.join(" · ")
+        "<div class=\"sub\">Carpetas objetivo<br>{}</div></section>",
+        roots_text.join("<br>")
     ));
-    h.push_str("<section class=\"cards\">");
+    h.push_str("<section class=\"cards\" aria-label=\"Resumen de resultados\">");
     let cards = [
         (report.scanned_files.to_string(), "archivos examinados"),
         (report.entries_visited.to_string(), "entradas recorridas"),
@@ -312,19 +312,23 @@ fn to_html(report: &ScanReport, roots: &[PathBuf], timing: &Timing) -> String {
         (format!("{per_entry_us:.1} µs"), "tiempo por entrada"),
     ];
     for (value, label) in cards {
-        h.push_str(&format!("<div class=\"card\"><b>{value}</b><span>{label}</span></div>"));
+        let class = if label == "tiempo total" { "card time" } else { "card" };
+        h.push_str(&format!("<div class=\"{class}\"><b>{value}</b><span>{label}</span></div>"));
     }
     h.push_str("</section>");
     h.push_str(&format!(
-        "<p class=\"note\">Recorrido y agrupación: {} · Generación del reporte: {}. \
-         Los grupos son candidatos por nombre, no prueba de contenido idéntico.</p>",
+        "<p class=\"note\"><strong>Cómo interpretar el resultado:</strong> los grupos se detectan por coincidencia de nombre normalizado; no son una prueba de que el contenido sea idéntico. No se abre ni se compara el contenido de los archivos. Recorrido y agrupación: {} · Preparación del reporte: {}.</p>",
         format_duration(timing.scan),
         format_duration(timing.report)
     ));
+    h.push_str(&format!(
+        "<div class=\"section-head\"><h2>Grupos candidatos</h2><span>{} grupos · ordenados por nombre</span></div>",
+        report.duplicate_groups
+    ));
     if report.groups.is_empty() {
-        h.push_str("<p>No se encontraron grupos con nombres coincidentes.</p>");
+        h.push_str("<p class=\"empty\">No se encontraron grupos con nombres coincidentes en las carpetas analizadas.</p>");
     } else {
-        h.push_str("<input id=\"q\" type=\"search\" placeholder=\"Filtrar por nombre normalizado o ruta\" aria-label=\"Filtrar\">");
+        h.push_str("<div class=\"toolbar\"><input id=\"q\" type=\"search\" placeholder=\"Filtrar por nombre normalizado o ruta\" aria-label=\"Filtrar grupos por nombre o ruta\"></div>");
         h.push_str("<div id=\"groups\">");
         for group in &report.groups {
             h.push_str(&format!(
