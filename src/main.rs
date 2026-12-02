@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use std::process::{self, Command};
 use std::time::{Duration, Instant};
 
-const VERSION: &str = "0.2.0";
+const VERSION: &str = "0.2.5";
 const COPY_SUFFIXES: [&str; 2] = [" - copia", " copy"];
 
 #[derive(Debug, Clone, PartialEq)]
