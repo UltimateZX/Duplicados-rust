@@ -1,7 +1,7 @@
-//! duplicados-rust v0.2.0
+//! duplicados-rust v0.2.5
 //!
 //! Detects candidate duplicate files by normalized file name.
-//! Version 0.2.0 has no external dependencies: directory traversal, JSON and
+//! Version 0.2.5 has no external dependencies: directory traversal, JSON and
 //! HTML output, and timing are implemented with the standard library.
 //! Grouping rules are the same as v0.1.0 (see `normalized_name`).
 
